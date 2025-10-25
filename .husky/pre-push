@@ -1,0 +1,28 @@
+echo "[INFO]: Running pre-push checks..."
+
+echo "[INFO]: Running linting..."
+yarn lint
+
+if [ $? -ne 0 ]; then
+    echo "[ERROR]: Linting failed. Please fix the errors before pushing."
+    exit 1
+fi
+
+echo "[INFO]: Running type checking..."
+yarn type-check
+
+if [ $? -ne 0 ]; then
+    echo "[ERROR]: Type checking failed. Please fix the type errors before pushing."
+    exit 1
+fi
+
+echo "[INFO]: Running tests..."
+yarn test
+
+if [ $? -ne 0 ]; then
+    echo "[ERROR]: Tests failed. Please fix the failing tests before pushing."
+    exit 1
+fi
+
+echo "[INFO]: All pre-push checks passed!"
+exit 0

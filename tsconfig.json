@@ -1,0 +1,29 @@
+{
+  "files": [],
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@root/frontend/*": [
+        "packages/frontend/src/*"
+      ],
+      "@root/backend/*": [
+        "packages/backend/src/*"
+      ]
+    },
+  },
+  "references": [
+    {
+      "path": "./packages/frontend"
+    },
+    {
+      "path": "./packages/backend"
+    }
+  ],
+  "exclude": [
+    "node_modules",
+    "**/node_modules",
+    "**/dist",
+    "*.d.ts"
+  ]
+}
